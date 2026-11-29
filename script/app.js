@@ -53,7 +53,7 @@ createApp({
     methods: {
         //Async function that fetch data temporarly from my local host
         async fetchData() {
-            const url = Base_Url + "/lesson";
+            const url = Base_Url + "/lessons";
             let response = await (fetch(url));
             this.subjects.lesson = await response.json();
         },
@@ -127,7 +127,7 @@ createApp({
         },
         //Update lesson
         async updateLesson(lesson) {
-            const url = Base_Url + "/lesson/" + lesson._id;
+            const url = Base_Url + "/lessons/" + lesson._id;
             const options = {
                 method: "PUT",
                 headers: {
