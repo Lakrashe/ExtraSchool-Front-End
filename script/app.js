@@ -26,7 +26,7 @@ createApp({
         },
         formIsValid: function () {
             // Check if all required fields are filled
-            const checkNames = /^[A-za-z\s]+$/;
+            const checkNames = /^[A-Za-z\s]+$/;
             const checkNumber = /^[0-9]{10,11}$/;
             return checkNames.test(this.order.firstName.trim()) && checkNames.test(this.order.lastName.trim()) && checkNumber.test(this.order.phone);
         },
