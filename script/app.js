@@ -69,6 +69,7 @@ createApp({
                 body: JSON.stringify({
                     order: this.order,
                     cart: this.cart.map(item => item.id),
+                    spaces : this.cart.length
                 })
             };
             let response = await (fetch(url, options));
