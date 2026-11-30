@@ -68,11 +68,18 @@ createApp({
             this.subjects.lesson = await response.json();
         },
         //Async function for search bar
-        async search(){
+        async searchLessons(){
+            //If there is no research then id will stay null
+            if (this.search.trim() === ""){
+                this.resultSearchId = null;
+                return;
+            }
             //Encode the url to let the query be url friendly
             const url = Base_Url + "/search?q=" + encodeURIComponent(this.search)
             let response = await (fetch(url))
-            this.resultSearchId = await response.json();
+            let results = await response.json()
+            //From the result only take the id
+            this.resultSearchId = results.map(item => item.id);
         },
         //Async function to post order in the server
         async postOrder() {
