@@ -35,6 +35,9 @@
             <div v-if="CheckoutMessage">
                 <h2>Order Submitted Successfully!</h2>
             </div>
+            <!--Search Bar-->
+            <input type="text" v-model= "search">
+            <button class="btn" >Search</button>
             <!--Form to let the user pick what type of sorting-->
             <div class="container-sort" v-if="showProducts">
                 <div class="sort-field">

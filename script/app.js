@@ -16,7 +16,9 @@ createApp({
                 firstName: "",
                 lastName: "",
                 phone: "",
-            }
+            },
+            search : "",
+            resultSearchId : null,
         }
     },
 
@@ -33,7 +35,7 @@ createApp({
         sortedLessons: function () {
             let type = this.sortType
             //Create sorted variable so that we can reverse it 
-            let sorted = this.subjects.lesson.sort(function (a, b) {
+            let sorted = this.OnlySearched.sort(function (a, b) {
                 //if the type is not numeric
                 if (type === "subject" || type === "location") {
                     return a[type].localeCompare(b[type]);
@@ -46,6 +48,14 @@ createApp({
             //reverse so that if button increase dec clicked it reverse the sorted list
             return this.decreasing ? sorted : sorted.reverse();
         },
+        OnlySearched: function (){
+            //Return all the lesson if there is no search 
+            if (this.resultSearchId === null){
+                return this.subjects.lesson
+            }
+            //Return lesson that researched by matching id researched with id in lessons
+            return this.subjects.lesson.filter(lesson => this.resultSearchId.includes(lesson.id))
+        }
     },
     created() {
         this.fetchData();
@@ -56,6 +66,13 @@ createApp({
             const url = Base_Url + "/lessons";
             let response = await (fetch(url));
             this.subjects.lesson = await response.json();
+        },
+        //Async function for search bar
+        async search(){
+            //Encode the url to let the query be url friendly
+            const url = Base_Url + "/search?q=" + encodeURIComponent(this.search)
+            let response = await (fetch(url))
+            this.resultSearchId = await response.json();
         },
         //Async function to post order in the server
         async postOrder() {
